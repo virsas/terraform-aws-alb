@@ -9,16 +9,16 @@ resource "aws_lb" "vss" {
 
   enable_deletion_protection = var.alb_enable_deletion_protection
 
-  enable_http2       = var.alb_enable_http2
-  client_keep_alive = var.alb_client_keep_alive
+  enable_http2           = var.alb_enable_http2
+  client_keep_alive      = var.alb_client_keep_alive
   desync_mitigation_mode = var.alb_desync_mitigation_mode
 
-  enable_xff_client_port = var.alb_enable_xff_client_port
+  enable_xff_client_port                      = var.alb_enable_xff_client_port
   enable_tls_version_and_cipher_suite_headers = var.alb_enable_tls_version_and_cipher_suite_headers
-  enable_waf_fail_open = var.alb_enable_waf_fail_open
-  preserve_host_header = var.alb_preserve_host_header
-  xff_header_processing_mode = var.alb_xff_header_processing_mode
-  drop_invalid_header_fields = var.alb_drop_invalid_header_fields
+  enable_waf_fail_open                        = var.alb_enable_waf_fail_open
+  preserve_host_header                        = var.alb_preserve_host_header
+  xff_header_processing_mode                  = var.alb_xff_header_processing_mode
+  drop_invalid_header_fields                  = var.alb_drop_invalid_header_fields
 
   access_logs {
     bucket  = var.alb_logs_bucket
@@ -33,8 +33,8 @@ resource "aws_lb_listener" "http" {
 
   load_balancer_arn = aws_lb.vss[0].arn
 
-  port              = "80"
-  protocol          = "HTTP"
+  port     = "80"
+  protocol = "HTTP"
 
   default_action {
     type = "redirect"
@@ -52,14 +52,14 @@ resource "aws_lb_listener" "https" {
 
   load_balancer_arn = aws_lb.vss[0].arn
 
-  port              = "443"
-  protocol          = "HTTPS"
+  port     = "443"
+  protocol = "HTTPS"
 
-  ssl_policy        = var.alb_ssl_policy
-  certificate_arn   = var.alb_acm
+  ssl_policy      = var.alb_ssl_policy
+  certificate_arn = var.alb_acm
 
   default_action {
-    type             = "redirect"
+    type = "redirect"
 
     redirect {
       port        = "443"
