@@ -11,7 +11,7 @@ variable "alb_name" {
   type        = string
   default     = ""
   validation {
-    condition     = var.alb_create == false || (var.alb_create == true && length(var.alb_name) > 0 && length(var.alb_name) <= 32)
+    condition     = var.alb_create == false || (var.alb_create == true && try(length(var.alb_name), 0) > 0 && try(length(var.alb_name), 0) <= 32)
     error_message = "The 'alb_name' variable is required when 'alb_create' is set to true and must not exceed 32 characters."
   }
 }
@@ -27,7 +27,7 @@ variable "alb_type" {
   type        = string
   default     = "application"
   validation {
-    condition     = contains(["application", "network"], var.alb_type)
+    condition     = try(contains(["application", "network"], var.alb_type), false)
     error_message = "Invalid value for 'alb_type'. Must be one of: 'application', 'network'."
   }
 }
@@ -61,7 +61,7 @@ variable "alb_client_keep_alive" {
   type        = number
   default     = 3600
   validation {
-    condition     = var.alb_client_keep_alive >= 60 && var.alb_client_keep_alive <= 604800
+    condition     = try(var.alb_client_keep_alive >= 60 && var.alb_client_keep_alive <= 604800, false)
     error_message = "The 'alb_client_keep_alive' variable must be between 60 and 604800 seconds."
   }
 }
@@ -71,7 +71,7 @@ variable "alb_desync_mitigation_mode" {
   type        = string
   default     = "defensive"
   validation {
-    condition     = contains(["monitor", "defensive", "strictest"], var.alb_desync_mitigation_mode)
+    condition     = try(contains(["monitor", "defensive", "strictest"], var.alb_desync_mitigation_mode), false)
     error_message = "Invalid value for 'alb_desync_mitigation_mode'. Must be one of: 'monitor', 'defensive', 'strictest'."
   }
 }
@@ -105,7 +105,7 @@ variable "alb_xff_header_processing_mode" {
   type        = string
   default     = "append"
   validation {
-    condition     = contains(["append", "preserve", "remove"], var.alb_xff_header_processing_mode)
+    condition     = try(contains(["append", "preserve", "remove"], var.alb_xff_header_processing_mode), false)
     error_message = "Invalid value for 'alb_xff_header_processing_mode'. Must be one of: 'append', 'preserve', 'remove'."
   }
 }
@@ -121,7 +121,7 @@ variable "alb_logs_bucket" {
   type        = string
   default     = ""
   validation {
-    condition     = var.alb_create == false || (var.alb_create == true && length(var.alb_logs_bucket) > 0)
+    condition     = var.alb_create == false || (var.alb_create == true && try(length(var.alb_logs_bucket), 0) > 0)
     error_message = "The 'alb_logs_bucket' variable is required when 'alb_create' is set to true."
   }
 }
@@ -143,7 +143,7 @@ variable "alb_acm" {
   type        = string
   default     = ""
   validation {
-    condition     = var.alb_create == false || (var.alb_create == true && length(var.alb_acm) > 0)
+    condition     = var.alb_create == false || (var.alb_create == true && try(length(var.alb_acm), 0) > 0)
     error_message = "The 'alb_acm' variable is required when 'alb_create' is set to true."
   }
 }
@@ -153,7 +153,7 @@ variable "alb_redirect_host" {
   type        = string
   default     = ""
   validation {
-    condition     = var.alb_create == false || (var.alb_create == true && length(var.alb_redirect_host) > 0)
+    condition     = var.alb_create == false || (var.alb_create == true && try(length(var.alb_redirect_host), 0) > 0)
     error_message = "The 'alb_redirect_host' variable is required when 'alb_create' is set to true."
   }
 }
@@ -171,7 +171,7 @@ variable "rule_listener_arn" {
   type        = string
   default     = ""
   validation {
-    condition     = var.rule_create == false || (var.rule_create == true && length(var.rule_listener_arn) > 0)
+    condition     = var.rule_create == false || (var.rule_create == true && try(length(var.rule_listener_arn), 0) > 0)
     error_message = "The 'rule_listener_arn' variable is required when 'rule_create' is set to true."
   }
 }
@@ -181,7 +181,7 @@ variable "rule_priority" {
   type        = number
   default     = null
   validation {
-    condition     = var.rule_priority == null ? true : (var.rule_priority >= 1 && var.rule_priority <= 50000)
+    condition     = var.rule_priority == null ? true : try(var.rule_priority >= 1 && var.rule_priority <= 50000, false)
     error_message = "The 'rule_priority' variable must be between 1 and 50000."
   }
 }
@@ -191,7 +191,7 @@ variable "rule_action_type" {
   type        = string
   default     = "forward"
   validation {
-    condition     = contains(["forward", "fixed-response"], var.rule_action_type)
+    condition     = try(contains(["forward", "fixed-response"], var.rule_action_type), false)
     error_message = "The 'rule_action_type' variable must be 'forward' or 'fixed-response'."
   }
 }
@@ -214,7 +214,7 @@ variable "rule_fixed_response" {
   })
   default = {}
   validation {
-    condition     = var.rule_action_type != "fixed-response" || (var.rule_fixed_response.status_code >= "200" && var.rule_fixed_response.status_code <= "599")
+    condition     = var.rule_action_type != "fixed-response" || try(var.rule_fixed_response.status_code >= "200" && var.rule_fixed_response.status_code <= "599", false)
     error_message = "Fixed response status code must be between 200 and 599."
   }
 }
@@ -263,7 +263,7 @@ variable "rule_stickiness_duration" {
   type        = number
   default     = 300
   validation {
-    condition     = var.rule_stickiness_duration >= 1 && var.rule_stickiness_duration <= 604800
+    condition     = try(var.rule_stickiness_duration >= 1 && var.rule_stickiness_duration <= 604800, false)
     error_message = "The 'rule_stickiness_duration' variable must be between 1 and 604800 seconds."
   }
 }
@@ -281,7 +281,7 @@ variable "target_group_name" {
   type        = string
   default     = ""
   validation {
-    condition     = var.target_create == false || (var.target_create == true && length(var.target_group_name) > 0 && length(var.target_group_name) <= 32)
+    condition     = var.target_create == false || (var.target_create == true && try(length(var.target_group_name), 0) > 0 && try(length(var.target_group_name), 0) <= 32)
     error_message = "The 'target_group_name' variable is required when 'target_create' is set to true and must not exceed 32 characters."
   }
 }
@@ -291,7 +291,7 @@ variable "target_port" {
   type        = number
   default     = 0
   validation {
-    condition     = var.target_create == false || (var.target_create == true && var.target_port >= 1 && var.target_port <= 65535)
+    condition     = var.target_create == false || (var.target_create == true && try(var.target_port >= 1 && var.target_port <= 65535, false))
     error_message = "The 'target_port' variable must be between 1 and 65535 when 'target_create' is set to true."
   }
 }
@@ -301,7 +301,7 @@ variable "target_protocol" {
   type        = string
   default     = "HTTP"
   validation {
-    condition     = contains(["HTTP", "HTTPS", "TCP", "TLS", "UDP", "TCP_UDP", "GENEVE"], upper(var.target_protocol))
+    condition     = try(contains(["HTTP", "HTTPS", "TCP", "TLS", "UDP", "TCP_UDP", "GENEVE"], upper(var.target_protocol)), false)
     error_message = "Invalid value for 'target_protocol'. Must be one of: 'HTTP', 'HTTPS', 'TCP', 'TLS', 'UDP', 'TCP_UDP', 'GENEVE'."
   }
 }
@@ -311,7 +311,7 @@ variable "target_protocol_version" {
   type        = string
   default     = null
   validation {
-    condition     = var.target_protocol_version == null || contains(["GRPC", "HTTP1", "HTTP2"], var.target_protocol_version)
+    condition     = try(contains(["GRPC", "HTTP1", "HTTP2"], var.target_protocol_version), true)
     error_message = "Invalid value for 'target_protocol_version'. Must be one of: 'GRPC', 'HTTP1', 'HTTP2'."
   }
 }
@@ -321,7 +321,7 @@ variable "target_vpc_id" {
   type        = string
   default     = ""
   validation {
-    condition     = var.target_create == false || (var.target_create == true && length(var.target_vpc_id) > 0)
+    condition     = var.target_create == false || (var.target_create == true && try(length(var.target_vpc_id), 0) > 0)
     error_message = "The 'target_vpc_id' variable is required when 'target_create' is set to true."
   }
 }
@@ -331,7 +331,7 @@ variable "target_type" {
   type        = string
   default     = "ip"
   validation {
-    condition     = contains(["instance", "ip"], var.target_type)
+    condition     = try(contains(["instance", "ip"], var.target_type), false)
     error_message = "Invalid value for 'target_type'. Must be one of: 'instance', 'ip'."
   }
 }
