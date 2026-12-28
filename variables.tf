@@ -311,7 +311,7 @@ variable "target_protocol_version" {
   type        = string
   default     = null
   validation {
-    condition     = try(contains(["GRPC", "HTTP1", "HTTP2"], var.target_protocol_version), true)
+    condition     = var.target_protocol_version == null || try(contains(["GRPC", "HTTP1", "HTTP2"], var.target_protocol_version), false)
     error_message = "Invalid value for 'target_protocol_version'. Must be one of: 'GRPC', 'HTTP1', 'HTTP2'."
   }
 }

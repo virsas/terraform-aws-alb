@@ -20,7 +20,7 @@ A highly configurable and modular Terraform module to manage AWS Application Loa
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0, < 7.0 |
 
 ---
 
@@ -28,7 +28,7 @@ A highly configurable and modular Terraform module to manage AWS Application Loa
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0, < 7.0 |
 
 ---
 
@@ -40,7 +40,7 @@ Creates an internet-facing ALB with HTTP/HTTPS listeners, a Target Group for con
 
 ```hcl
 module "alb" {
-  source = "git::https://github.com/virsas/terraform-aws-alb.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-alb.git?ref=v3.0"
 
   # ALB Configuration
   alb_create                      = true
@@ -96,7 +96,7 @@ Creates only a Target Group and attaches registered targets (e.g., EC2 instance 
 
 ```hcl
 module "target_group" {
-  source = "git::https://github.com/virsas/terraform-aws-alb.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-alb.git?ref=v3.0"
 
   target_create     = true
   target_group_name = "backend-services-tg"
@@ -122,7 +122,7 @@ Attaches a fixed-response rule to an existing HTTPS listener to return maintenan
 
 ```hcl
 module "maintenance_rule" {
-  source = "git::https://github.com/virsas/terraform-aws-alb.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-alb.git?ref=v3.0"
 
   rule_create       = true
   rule_listener_arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/my-alb/1234567890123456/6543210987654321"

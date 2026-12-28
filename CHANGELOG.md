@@ -12,3 +12,8 @@
 ## [v2.0] (2026-12-28)
 
 - Support for AWS provider v6 (`>= 5.8, < 7.0`)
+
+## [v3.0] (2026-12-28)
+
+- Require AWS provider v6 (`>= 6.0, < 7.0`)
+- Fixed target_protocol_version validation for Terraform 1.16 and newer
